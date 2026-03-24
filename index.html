@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Chitiluuu 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm: #f5e6cc;
+    --gold: #c9923a;
+    --deep: #2c1a0e;
+    --rose: #d4687a;
+    --blush: #f9dde3;
+    --text: #3a2010;
+    --soft: #8b6244;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ---- FLOATING PARTICLES ---- */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ---- HERO ---- */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    z-index: 1;
+    background: radial-gradient(ellipse at 50% 60%, #ffe8d6 0%, #fdf6ec 70%);
+  }
+
+  .hero-top {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: var(--rose);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeSlide 1.2s ease forwards 0.3s;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeSlide 1.4s ease forwards 0.7s;
+    position: relative;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    color: var(--soft);
+    font-style: italic;
+    font-weight: 400;
+    max-width: 420px;
+    line-height: 1.8;
+    margin-top: 1.4rem;
+    opacity: 0;
+    animation: fadeSlide 1.4s ease forwards 1.2s;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeSlide 1s ease forwards 2.4s;
+  }
+
+  .scroll-hint span {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--soft);
+    opacity: 0.7;
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: var(--gold);
+    animation: arrowPulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes arrowPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(1.4); opacity: 1; }
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    text-align: center;
+    margin: 0 auto;
+    padding: 2rem 0;
+    color: var(--gold);
+    font-size: 1.3rem;
+    letter-spacing: 1rem;
+    z-index: 1;
+    position: relative;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  .divider.visible { opacity: 1; }
+
+  /* ---- LETTER CARD ---- */
+  .letter-card {
+    background: #fff9f2;
+    border: 1px solid #e8d5b8;
+    border-radius: 2px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 8px 60px rgba(44,26,14,0.07), 0 2px 8px rgba(44,26,14,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose));
+  }
+
+  .letter-card::after {
+    content: '❝';
+    position: absolute;
+    top: 1.2rem;
+    left: 1.5rem;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.12;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+  }
+
+  .label {
+    font-family: 'Parisienne', cursive;
+    font-size: 1.1rem;
+    color: var(--rose);
+    margin-bottom: 1.6rem;
+    display: block;
+  }
+
+  p.body-text {
+    font-size: clamp(1rem, 2.5vw, 1.13rem);
+    line-height: 2;
+    color: var(--text);
+    font-weight: 400;
+    margin-bottom: 1.4rem;
+  }
+
+  p.body-text em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  p.body-text strong {
+    color: var(--rose);
+    font-weight: 500;
+  }
+
+  /* ---- HEARTBEAT ---- */
+  .heartbeat-wrap {
+    text-align: center;
+    padding: 3rem 0 1rem;
+  }
+
+  .heart-big {
+    display: inline-block;
+    font-size: 3.5rem;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 18px rgba(212,104,122,0.4));
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.25); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    56% { transform: scale(1); }
+  }
+
+  /* ---- MEMORY STRIP ---- */
+  .memory-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .memory-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.4rem 1.6rem;
+    background: linear-gradient(135deg, #fff9f4, #fff2ea);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 2px 16px rgba(44,26,14,0.05);
+  }
+
+  .memory-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .memory-text {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* ---- PROMISE BOX ---- */
+  .promise-box {
+    background: linear-gradient(135deg, #fdf0e8, #fdeee8);
+    border: 1px solid #e8c4b0;
+    border-radius: 4px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .promise-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 300;
+    color: var(--deep);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .promise-list {
+    list-style: none;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .promise-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  .promise-list li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.75rem;
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  /* ---- COMING SOON ---- */
+  .coming-soon {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: radial-gradient(ellipse at center, #fff2e8 0%, #fdf6ec 80%);
+    border-radius: 4px;
+  }
+
+  .coming-soon .big-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  .coming-soon .big-text em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .coming-soon p {
+    font-size: 1.05rem;
+    color: var(--soft);
+    line-height: 1.9;
+    max-width: 420px;
+    margin: 0 auto 1.6rem;
+    font-style: italic;
+  }
+
+  /* ---- SIGNATURE ---- */
+  .signature {
+    text-align: center;
+    padding: 5rem 1.5rem 7rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sig-line {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 2rem;
+    opacity: 0.5;
+  }
+
+  .sig-text {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--deep);
+    line-height: 1.5;
+  }
+
+  .sig-sub {
+    font-size: 0.9rem;
+    color: var(--soft);
+    font-style: italic;
+    margin-top: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---- TEAR DROPS ---- */
+  .tear {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: tearFall 1.8s ease-in forwards;
+  }
+
+  @keyframes tearFall {
+    0%   { opacity: 0.9; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(120px) scale(0.5); }
+  }
+
+  /* ---- UTIL ---- */
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--deep);
+    text-align: center;
+    margin-bottom: 2.4rem;
+    line-height: 1.25;
+  }
+
+  .section-title em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  /* Mobile tweaks */
+  @media (max-width: 480px) {
+    .letter-card { padding: 2rem 1.4rem; }
+    .promise-box { padding: 2rem 1.4rem; }
+    .memory-item { padding: 1.1rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- HERO -->
+<div id="hero">
+  <p class="hero-top">a letter written with everything I have</p>
+  <h1 class="hero-name">Chiti<span>luuu</span></h1>
+  <p class="hero-sub">I know you're tired. I know it hurts. I just want you to feel me here — even when I can't be.</p>
+  <div class="scroll-hint">
+    <span>read this slowly</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- SECTION 1 — HEALTH -->
+<section>
+  <div class="letter-card reveal">
+    <span class="label">My Chitiluuu,</span>
+    <p class="body-text">
+      I know you're not feeling well. And that one sentence has been sitting on my chest since the moment I found out. Not lightly — like a weight. Like something I can't shake off.
+    </p>
+    <p class="body-text">
+      I hate that I can't be there. I hate it more than I can type into words. You deserve someone sitting beside you, making you tea, asking if you need one more blanket. And right now, all I have is <em>this</em> — a page, some words, and everything my heart wants to say but can't reach you fast enough.
+    </p>
+    <p class="body-text">
+      Your body is going through something hard. But <strong>you are not alone in it.</strong> Even if it feels like you are. Even on the quietest, most exhausting night — I'm thinking of you. You are carried.
+    </p>
+  </div>
+</section>
+
+<div class="divider reveal">✦ ✦ ✦</div>
+
+<!-- SECTION 2 — APOLOGY -->
+<section>
+  <h2 class="section-title reveal">I'm <em>sorry.</em><br>For real.</h2>
+  <div class="letter-card reveal">
+    <span class="label">The hardest part to say —</span>
+    <p class="body-text">
+      There are things I've done — or not done — that I carry quietly. Words that came out wrong. Silences that lasted too long. Moments where I should have been softer, slower, more present — and I wasn't.
+    </p>
+    <p class="body-text">
+      Whether you remember every one of them or not — <strong>I do.</strong> And I want you to know that I know. That I've been thinking about the ways, knowingly or unknowingly, that I may have hurt you — and I am genuinely, deeply, fully <em>sorry.</em>
+    </p>
+    <p class="body-text">
+      You didn't deserve that. You never deserved any moment where you felt small, or unseen, or secondary. You deserve to feel like the most important room in the house — not an afterthought.
+    </p>
+    <p class="body-text">
+      I'm sorry I couldn't always give you that. I'll spend every day trying to be better. Not as a promise made in a hard moment — but as a truth I already believe about what you deserve.
+    </p>
+  </div>
+</section>
+
+<!-- HEARTBEAT -->
+<div class="heartbeat-wrap reveal" style="position:relative;z-index:1;">
+  <div class="heart-big">🧡</div>
+</div>
+
+<div class="divider reveal">✦ ✦ ✦</div>
+
+<!-- SECTION 3 — MEMORIES -->
+<section>
+  <h2 class="section-title reveal">Things I <em>never</em> forget about you</h2>
+  <div class="memory-strip">
+    <div class="memory-item reveal">
+      <span class="memory-icon">🌼</span>
+      <p class="memory-text">The way you laugh when something catches you off guard — before you even have time to be embarrassed about it. That laugh is my favourite sound in the world.</p>
+    </div>
+    <div class="memory-item reveal">
+      <span class="memory-icon">🌙</span>
+      <p class="memory-text">The late nights when you stayed up just to talk to me. Even when you were tired. Even when you had things to do. You chose me. I don't take that lightly.</p>
+    </div>
+    <div class="memory-item reveal">
+      <span class="memory-icon">🤍</span>
+      <p class="memory-text">How soft you are — on the inside, even when you pretend to be strong. How you feel things deeply. That's not weakness. That's the most beautiful thing about you.</p>
+    </div>
+    <div class="memory-item reveal">
+      <span class="memory-icon">✨</span>
+      <p class="memory-text">The way you say my name. Just that. It sounds different when it comes from you. Like it means something it never meant before.</p>
+    </div>
+    <div class="memory-item reveal">
+      <span class="memory-icon">💛</span>
+      <p class="memory-text">Every small thing you did that you thought I didn't notice — I noticed all of it. I still carry it. I always will.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal">✦ ✦ ✦</div>
+
+<!-- SECTION 4 — PHONE / WHY -->
+<section>
+  <div class="letter-card reveal">
+    <span class="label">Why I'm not there today —</span>
+    <p class="body-text">
+      My phone isn't working. And I know how that sounds. I know how it feels to reach out and hear nothing back. It feels like emptiness. Like maybe you don't matter.
+    </p>
+    <p class="body-text">
+      <strong>You matter.</strong> More than my phone. More than any device. More than anything that broke today. If I could be there — I would be running.
+    </p>
+    <p class="body-text">
+      So I made this instead. This little page. Because I couldn't call, couldn't text — but I could do <em>this.</em> I could write you something you could hold onto. Something that says: <em>I didn't forget. I never forget you.</em>
+    </p>
+  </div>
+</section>
+
+<!-- COMING SOON -->
+<section>
+  <div class="coming-soon reveal">
+    <div class="big-text">I'm coming to you.<br><em>Soon.</em></div>
+    <p>When I do — I'm bringing all of me. Not just a visit. I'm bringing patience. Presence. Every promise I've ever meant to keep. I'll sit with you. I'll be quiet when you need quiet. I'll be loud when you need loud.</p>
+    <p style="font-size:0.95rem; opacity:0.75;">Until then, please rest. Please eat. Please be gentle with yourself the way you are gentle with everyone else.</p>
+  </div>
+</section>
+
+<div class="divider reveal">✦ ✦ ✦</div>
+
+<!-- SECTION 5 — PROMISES -->
+<section>
+  <div class="promise-box reveal">
+    <p class="promise-title">What I promise you, always</p>
+    <ul class="promise-list">
+      <li>I will never let you feel alone again — not if I can help it.</li>
+      <li>I will check on you even when things are good, not just when they're hard.</li>
+      <li>I will listen — really listen — not just wait for my turn to speak.</li>
+      <li>I will be the person who shows up. Not perfectly. But genuinely.</li>
+      <li>I will never stop trying to be better for you.</li>
+      <li>I will tell you you're loved — not just when it's easy, but every ordinary day.</li>
+      <li>I will protect your heart like it's the most precious thing I've ever been trusted with. Because it is.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<div class="signature reveal">
+  <div class="sig-line"></div>
+  <div class="sig-text">
+    Yours,<br>
+    always & always 🧡
+  </div>
+  <p class="sig-sub">Get well soon, Chitiluuu. The world is brighter when you're okay.</p>
+</div>
+
+<script>
+  // ---- PARTICLES ----
+  const emojis = ['🌸','✨','🌼','💛','🍂','🌿','⭐','🌷','💫','🍃'];
+  const container = document.getElementById('particles');
+
+  function spawnParticle() {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (14 + Math.random() * 14) + 'px';
+    const dur = 10 + Math.random() * 16;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 6 + 's';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 6) * 1000);
+  }
+
+  for (let i = 0; i < 20; i++) spawnParticle();
+  setInterval(spawnParticle, 1800);
+
+  // ---- REVEAL ON SCROLL ----
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(r => io.observe(r));
+
+  // ---- TEAR DROPS on scroll ----
+  let lastScroll = 0;
+  let tearCount = 0;
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const delta = scrolled - lastScroll;
+    lastScroll = scrolled;
+
+    // spawn tears occasionally while scrolling down
+    if (delta > 0 && Math.random() < 0.08 && tearCount < 60) {
+      tearCount++;
+      const tear = document.createElement('div');
+      tear.className = 'tear';
+      tear.textContent = '💧';
+      tear.style.left = (10 + Math.random() * 80) + 'vw';
+      tear.style.top = (5 + Math.random() * 80) + 'vh';
+      document.body.appendChild(tear);
+      setTimeout(() => tear.remove(), 2000);
+    }
+  });
+</script>
+</body>
+</html>
